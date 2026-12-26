@@ -1,5 +1,6 @@
 package com.mishra.service.impl;
 
+import com.mishra.exception.CityException;
 import com.mishra.mapper.CityMapper;
 import com.mishra.model.City;
 import com.mishra.payload.request.CityRequest;
@@ -21,7 +22,7 @@ public class CityServiceImpl implements CityService {
     public CityResponse createCity(CityRequest cityRequest) throws Exception {
 
         if (cityRepository.existsByCityCode(cityRequest.getCityCode())) {
-            throw new Exception("City with code " + cityRequest.getCityCode() + " already exists.");
+            throw new CityException("City with code " + cityRequest.getCityCode() + " already exists.");
         }
         City city = CityMapper.toEntity(cityRequest);
         City savedCity = cityRepository.save(city);
