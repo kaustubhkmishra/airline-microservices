@@ -6,6 +6,7 @@ import com.mishra.payload.response.CityResponse;
 import com.mishra.service.CityService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -33,10 +34,10 @@ public class CityController {
     }
 
     @GetMapping
-    public ResponseEntity<?> getAllCities(@RequestParam(defaultValue = "0") int page,
-                                          @RequestParam(defaultValue = "20") int size,
-                                          @RequestParam(defaultValue = "name") String sortBy,
-                                          @RequestParam(defaultValue = "asc") String sortDir) {
+    public ResponseEntity<Page<CityResponse>> getAllCities(@RequestParam(name = "page", defaultValue = "0") int page,
+                                                           @RequestParam(name = "size", defaultValue = "20") int size,
+                                                           @RequestParam(name = "sortBy", defaultValue = "name") String sortBy,
+                                                           @RequestParam(name = "sortDir", defaultValue = "asc") String sortDir) {
         Sort sort = Sort.by(Sort.Direction.fromString(sortDir), sortBy);
         Pageable pageable = PageRequest.of(page, size, sort);
         return ResponseEntity.ok(cityService.getAllCities(pageable));
@@ -55,11 +56,11 @@ public class CityController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<?> searchCities(@RequestParam String keyword,
-                                          @RequestParam(defaultValue = "0") int page,
-                                          @RequestParam(defaultValue = "20") int size,
-                                          @RequestParam(defaultValue = "name") String sortBy,
-                                          @RequestParam(defaultValue = "asc") String sortDir) {
+    public ResponseEntity<Page<CityResponse>> searchCities(@RequestParam(name = "keyword") String keyword,
+                                                           @RequestParam(name = "page", defaultValue = "0") int page,
+                                                           @RequestParam(name = "size", defaultValue = "20") int size,
+                                                           @RequestParam(name = "sortBy", defaultValue = "name") String sortBy,
+                                                           @RequestParam(name = "sortDir", defaultValue = "asc") String sortDir) {
         Sort sort = Sort.by(Sort.Direction.fromString(sortDir), sortBy);
         Pageable pageable = PageRequest.of(page, size, sort);
         return ResponseEntity.ok(cityService.searchCities(keyword, pageable));
@@ -67,8 +68,8 @@ public class CityController {
 
     @GetMapping("/country/{countryCode}")
     public ResponseEntity<?> getCitiesByCountryCode(@PathVariable String countryCode,
-                                                    @RequestParam(defaultValue = "0") int page,
-                                                    @RequestParam(defaultValue = "20") int size) {
+                                                    @RequestParam(name = "page", defaultValue = "0") int page,
+                                                    @RequestParam(name = "size", defaultValue = "20") int size) {
         Pageable pageable = PageRequest.of(page, size);
         return ResponseEntity.ok(cityService.getCitiesByCountryCode(countryCode.toUpperCase(), pageable));
     }

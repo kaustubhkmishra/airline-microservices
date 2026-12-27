@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class CityServiceImpl implements CityService {
 
-    private CityRepository cityRepository;
+    private final CityRepository cityRepository;
 
     @Override
     public CityResponse createCity(CityRequest cityRequest) throws Exception {

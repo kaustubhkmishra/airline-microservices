@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface CityRepository extends JpaRepository<City, Long> {
 
@@ -22,6 +23,6 @@ public interface CityRepository extends JpaRepository<City, Long> {
                         OR LOWER(c.countryName) LIKE LOWER(CONCAT('%', :keyword, '%'))
                         OR LOWER(c.regionCode) LIKE LOWER(CONCAT('%', :keyword, '%'))
             """)
-    Page<City> searchByKeyword(String keyword, Pageable pageable);
+    Page<City> searchByKeyword(@Param("keyword") String keyword, Pageable pageable);
 
 }
