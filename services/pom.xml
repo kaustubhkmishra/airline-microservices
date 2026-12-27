@@ -16,8 +16,8 @@
     <description>Aggregate or for all business microservices(user, flight, booking, etc.)</description>
 
     <modules>
-<!--        <module>user-services</module>-->
         <module>location-service</module>
+        <module>user-service</module>
     </modules>
 
 </project>
